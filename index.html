@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Abuye Invitation — Hey Mahii!</title>
+  <meta name="description" content="A simple invitation for Mahii to go to Abuye on Monday morning." />
+  <meta name="theme-color" content="#faf5ee" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Subtle ambient celebration canvas (active briefly on Page 2) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft decorative background washes -->
+  <div class="bg-orb bg-orb--blush" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--beige" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Step progress indicator -->
+    <nav class="step-dots" aria-label="Invitation steps">
+      <span class="step-dot is-active" data-step-dot="1" aria-label="Page 1: Invitation"></span>
+      <span class="step-dot" data-step-dot="2" aria-label="Page 2: Celebration"></span>
+      <span class="step-dot" data-step-dot="3" aria-label="Page 3: Acceptance Letter"></span>
+    </nav>
+
+    <!-- PAGE 1: HOMEPAGE -->
+    <section
+      id="page-1"
+      class="card page is-active"
+      aria-labelledby="page-1-heading"
+    >
+      <div class="card-accent-line" aria-hidden="true"></div>
+      <p class="eyebrow">Monday Morning &middot; Abuye</p>
+      <h1 id="page-1-heading" class="title title--hero">Hey Mahii!</h1>
+      <p class="message">
+        Would you like to go with me to Abuye on Monday morning?
+      </p>
+
+      <div class="actions" id="page-1-actions">
+        <button
+          id="yes-btn"
+          class="btn btn--primary"
+          type="button"
+        >
+          YES!
+        </button>
+
+        <div id="no-btn-placeholder" class="no-placeholder" aria-hidden="true"></div>
+
+        <button
+          id="no-btn"
+          class="btn btn--ghost"
+          type="button"
+          aria-label="No"
+        >
+          NO
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: CELEBRATION -->
+    <section
+      id="page-2"
+      class="card page"
+      aria-labelledby="page-2-heading"
+      hidden
+    >
+      <div class="card-accent-line" aria-hidden="true"></div>
+      <div class="celebration-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+          <path
+            d="M13 20.5L17.6 25L27.5 15"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <p class="eyebrow">It&rsquo;s Official</p>
+      <h1 id="page-2-heading" class="title">
+        Well, look who&rsquo;s making plans!
+      </h1>
+      <p class="message">
+        That&rsquo;s great! Looks like Monday morning just got more interesting.
+      </p>
+
+      <div class="actions">
+        <button
+          id="continue-btn"
+          class="btn btn--primary"
+          type="button"
+        >
+          Continue
+          <svg class="btn-icon" viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ACCEPTANCE LETTER -->
+    <section
+      id="page-3"
+      class="card card--letter page"
+      aria-labelledby="page-3-heading"
+      hidden
+    >
+      <div class="letter-frame">
+        <div class="card-accent-line" aria-hidden="true"></div>
+        <p class="eyebrow">Monday Morning &middot; Abuye</p>
+        <h1 id="page-3-heading" class="title title--letter">
+          YOUR OFFICIAL YES!
+        </h1>
+
+        <div class="divider" aria-hidden="true">
+          <span class="divider-diamond"></span>
+        </div>
+
+        <blockquote class="letter-body">
+          <p>
+            &ldquo;Okay boy, I&rsquo;d love to go with you to Abuye on Monday morning.
+          </p>
+          <p>
+            It&rsquo;s a date! Looking forward to it.&rdquo;
+          </p>
+        </blockquote>
+
+        <div class="letter-signoff">
+          <span class="signoff-label">Accepted by</span>
+          <span class="signoff-name">Mahii</span>
+        </div>
+      </div>
+
+      <div class="download-area">
+        <button
+          id="download-pdf-btn"
+          class="btn btn--primary btn--download"
+          type="button"
+        >
+          <svg class="btn-icon" viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              d="M9 3V11.25M9 11.25L5.75 8M9 11.25L12.25 8M3.5 14.25H14.5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span id="download-btn-text">Download PDF</span>
+        </button>
+
+        <p id="download-status" class="download-status" role="status" aria-live="polite"></p>
+
+        <p class="telegram-note">
+          Download your answer and send it to me on Telegram so I can keep it as a little memory.
+        </p>
+
+        <button
+          id="restart-btn"
+          class="text-link"
+          type="button"
+        >
+          Back to start
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
